@@ -10,21 +10,19 @@ export function Arsenal() {
 
   return (
     <div className="w-full h-full flex flex-col relative overflow-hidden">
-      {/* Background that fits both */}
+      {/* Background */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{
-          background: "linear-gradient(135deg, #050505 0%, #080510 100%)",
-        }}
+        style={{ background: "#241F21" }}
       />
-      
-      {/* Tab Header (Overlay) */}
+
+      {/* Tab Header */}
       <div className="relative z-20 flex justify-center pt-6 pb-2">
-        <div 
+        <div
           className="flex p-1 rounded-xl"
           style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.1)",
+            background: "rgba(26,22,24,0.85)",
+            border: "1px solid rgba(229,154,60,0.18)",
             backdropFilter: "blur(12px)",
           }}
         >
@@ -34,10 +32,16 @@ export function Arsenal() {
               playClickSound();
             }}
             onMouseEnter={playHoverSound}
-            className="flex items-center gap-2 px-6 py-2 rounded-lg transition-all"
+            className="flex items-center gap-2 px-6 py-2 rounded-lg transition-all cursor-pointer"
             style={{
-              background: activeTab === "inventory" ? "rgba(255,255,255,0.1)" : "transparent",
-              color: activeTab === "inventory" ? "#fff" : "rgba(255,255,255,0.5)",
+              background:
+                activeTab === "inventory"
+                  ? "rgba(229,154,60,0.15)"
+                  : "transparent",
+              color:
+                activeTab === "inventory"
+                  ? "#E59A3C"
+                  : "rgba(234,229,220,0.5)",
               fontFamily: "'Space Grotesk', system-ui, sans-serif",
               fontSize: "12px",
               fontWeight: 600,
@@ -48,17 +52,19 @@ export function Arsenal() {
             <LayoutGrid size={14} />
             Inventory Grid
           </button>
-          
+
           <button
             onClick={() => {
               setActiveTab("tree");
               playClickSound();
             }}
             onMouseEnter={playHoverSound}
-            className="flex items-center gap-2 px-6 py-2 rounded-lg transition-all"
+            className="flex items-center gap-2 px-6 py-2 rounded-lg transition-all cursor-pointer"
             style={{
-              background: activeTab === "tree" ? "rgba(139,92,246,0.15)" : "transparent",
-              color: activeTab === "tree" ? "#A78BFA" : "rgba(255,255,255,0.5)",
+              background:
+                activeTab === "tree" ? "rgba(229,154,60,0.15)" : "transparent",
+              color:
+                activeTab === "tree" ? "#E59A3C" : "rgba(234,229,220,0.5)",
               fontFamily: "'Space Grotesk', system-ui, sans-serif",
               fontSize: "12px",
               fontWeight: 600,

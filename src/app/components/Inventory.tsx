@@ -12,27 +12,27 @@ interface Item {
   proficiency: number;
 }
 
-const RARITY_STYLES: Record<Rarity, { border: string; glow: string; badge: string; bg: string; text: string }> = {
+const RARITY_STYLES: Record<
+  Rarity,
+  { border: string; badge: string; bg: string; text: string }
+> = {
   Legendary: {
-    border: "rgba(245,158,11,0.5)",
-    glow: "rgba(245,158,11,0.3)",
-    badge: "#F59E0B",
-    bg: "rgba(245,158,11,0.06)",
-    text: "#F59E0B",
+    border: "rgba(229,154,60,0.5)",
+    badge: "#E59A3C",
+    bg: "rgba(229,154,60,0.08)",
+    text: "#E59A3C",
   },
   Epic: {
-    border: "rgba(139,92,246,0.5)",
-    glow: "rgba(139,92,246,0.3)",
-    badge: "#8B5CF6",
-    bg: "rgba(139,92,246,0.06)",
-    text: "#A78BFA",
+    border: "rgba(212,180,131,0.45)",
+    badge: "#D4B483",
+    bg: "rgba(212,180,131,0.07)",
+    text: "#D4B483",
   },
   Rare: {
-    border: "rgba(0,212,255,0.4)",
-    glow: "rgba(0,212,255,0.2)",
-    badge: "#00D4FF",
-    bg: "rgba(0,212,255,0.04)",
-    text: "#67E8F9",
+    border: "rgba(234,229,220,0.35)",
+    badge: "#EAE5DC",
+    bg: "rgba(234,229,220,0.05)",
+    text: "#EAE5DC",
   },
 };
 
@@ -40,14 +40,14 @@ const ITEMS: Item[] = [
   // Legendary
   { id: "react", name: "React", rarity: "Legendary", icon: "⚛", description: "Master-tier UI library for crafting dynamic interfaces. Core weapon in every battle.", proficiency: 92 },
   { id: "nodejs", name: "Node.js", rarity: "Legendary", icon: "⬡", description: "Legendary runtime engine powering server-side JavaScript at scale.", proficiency: 87 },
-  { id: "python", name: "Python", rarity: "Legendary", icon: "🐍", description: "Versatile arcane language for scripting, data manipulation, and backend power.", proficiency: 90 },
+  { id: "python", name: "Python", rarity: "Legendary", icon: "Py", description: "Versatile arcane language for scripting, data manipulation, and backend power.", proficiency: 90 },
   { id: "javascript", name: "JavaScript", rarity: "Legendary", icon: "JS", description: "The foundational rune of the web. Mastery unlocks all other frontend arts.", proficiency: 92 },
 
   // Epic
-  { id: "mongodb", name: "MongoDB", rarity: "Epic", icon: "🍃", description: "Epic document database. Flexible schemas for modern NoSQL architecture.", proficiency: 85 },
-  { id: "mysql", name: "MySQL", rarity: "Epic", icon: "🗄", description: "Relational database arsenal. Structured queries for rock-solid data integrity.", proficiency: 82 },
+  { id: "mongodb", name: "MongoDB", rarity: "Epic", icon: "DB", description: "Epic document database. Flexible schemas for modern NoSQL architecture.", proficiency: 85 },
+  { id: "mysql", name: "MySQL", rarity: "Epic", icon: "SQL", description: "Relational database arsenal. Structured queries for rock-solid data integrity.", proficiency: 82 },
   { id: "express", name: "Express", rarity: "Epic", icon: "Ex", description: "Lightweight web framework for Node.js. Routing and middleware made elegant.", proficiency: 86 },
-  { id: "flask", name: "Flask", rarity: "Epic", icon: "⚗", description: "Python micro-framework. Minimalist power for rapid API deployment.", proficiency: 80 },
+  { id: "flask", name: "Flask", rarity: "Epic", icon: "Fl", description: "Python micro-framework. Minimalist power for rapid API deployment.", proficiency: 80 },
 
   // Rare
   { id: "git", name: "Git", rarity: "Rare", icon: "◈", description: "Version control spell. Every commit is a save point in the developer's journey.", proficiency: 88 },
@@ -74,22 +74,20 @@ function InventorySlot({ item, delay }: { item: Item; delay: number }) {
         style={{
           width: "100%",
           aspectRatio: "1",
-          background: showTooltip ? style.bg : "rgba(255,255,255,0.02)",
-          border: `1px solid ${showTooltip ? style.border : "rgba(255,255,255,0.07)"}`,
-          boxShadow: showTooltip ? `0 0 20px ${style.glow}` : "none",
+          background: showTooltip ? style.bg : "rgba(234,229,220,0.03)",
+          border: `1px solid ${showTooltip ? style.border : "rgba(234,229,220,0.08)"}`,
           transition: "all 0.25s ease",
           padding: "16px 8px",
         }}
       >
         {/* Rarity corner indicator */}
         <div
-          className="absolute top-2 right-2 rounded"
+          className="absolute top-2.5 right-2.5"
           style={{
             width: 6,
             height: 6,
             borderRadius: "50%",
             background: style.badge,
-            boxShadow: `0 0 6px ${style.glow}`,
           }}
         />
 
@@ -101,12 +99,10 @@ function InventorySlot({ item, delay }: { item: Item; delay: number }) {
             height: 44,
             background: `${style.badge}18`,
             border: `1px solid ${style.badge}33`,
-            fontSize: item.icon.length > 2 ? 13 : 22,
+            fontSize: item.icon.length > 2 ? 12 : 20,
             fontWeight: 700,
             color: style.badge,
             fontFamily: "'Space Grotesk', system-ui, sans-serif",
-            boxShadow: showTooltip ? `0 0 14px ${style.glow}` : "none",
-            transition: "box-shadow 0.25s",
           }}
         >
           {item.icon}
@@ -116,7 +112,7 @@ function InventorySlot({ item, delay }: { item: Item; delay: number }) {
         <div
           style={{
             fontSize: "11px",
-            color: showTooltip ? "#ffffff" : "rgba(255,255,255,0.6)",
+            color: showTooltip ? "#EAE5DC" : "rgba(234,229,220,0.65)",
             fontFamily: "'Space Grotesk', system-ui, sans-serif",
             fontWeight: 600,
             textAlign: "center",
@@ -143,10 +139,10 @@ function InventorySlot({ item, delay }: { item: Item; delay: number }) {
               left: "50%",
               transform: "translateX(-50%)",
               width: 200,
-              background: "rgba(10,10,16,0.95)",
+              background: "rgba(26,22,24,0.97)",
               border: `1px solid ${style.border}`,
               backdropFilter: "blur(20px)",
-              boxShadow: `0 8px 32px rgba(0,0,0,0.5), 0 0 20px ${style.glow}`,
+              boxShadow: "0 12px 32px rgba(0,0,0,0.5)",
               pointerEvents: "none",
             }}
           >
@@ -154,7 +150,7 @@ function InventorySlot({ item, delay }: { item: Item; delay: number }) {
             <div
               className="inline-flex items-center px-2 py-0.5 rounded mb-2"
               style={{
-                background: `${style.badge}20`,
+                background: `${style.badge}1A`,
                 border: `1px solid ${style.badge}40`,
                 fontSize: "9px",
                 letterSpacing: "0.2em",
@@ -166,26 +162,56 @@ function InventorySlot({ item, delay }: { item: Item; delay: number }) {
               {item.rarity}
             </div>
 
-            <div style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: "13px", fontWeight: 600, color: "#ffffff", marginBottom: 6 }}>
+            <div
+              style={{
+                fontFamily: "'Space Grotesk', system-ui, sans-serif",
+                fontSize: "13px",
+                fontWeight: 600,
+                color: "#EAE5DC",
+                marginBottom: 6,
+              }}
+            >
               {item.name}
             </div>
 
-            <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", lineHeight: 1.6, fontFamily: "'Inter', system-ui, sans-serif", marginBottom: 10 }}>
+            <p
+              style={{
+                fontSize: "11px",
+                color: "rgba(234,229,220,0.55)",
+                lineHeight: 1.6,
+                fontFamily: "'Inter', system-ui, sans-serif",
+                marginBottom: 10,
+              }}
+            >
               {item.description}
             </p>
 
             {/* Proficiency bar */}
-            <div style={{ fontSize: "10px", color: style.text, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>
+            <div
+              style={{
+                fontSize: "10px",
+                color: style.text,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                marginBottom: 4,
+              }}
+            >
               Proficiency: {item.proficiency}%
             </div>
-            <div style={{ height: 3, background: "rgba(255,255,255,0.08)", borderRadius: 2, overflow: "hidden" }}>
+            <div
+              style={{
+                height: 3,
+                background: "rgba(234,229,220,0.08)",
+                borderRadius: 2,
+                overflow: "hidden",
+              }}
+            >
               <div
                 style={{
                   width: `${item.proficiency}%`,
                   height: "100%",
-                  background: `linear-gradient(90deg, ${style.badge}88, ${style.badge})`,
+                  background: style.badge,
                   borderRadius: 2,
-                  boxShadow: `0 0 6px ${style.badge}`,
                 }}
               />
             </div>
@@ -203,40 +229,88 @@ export function Inventory() {
 
   return (
     <div
-      className="w-full h-full overflow-y-auto"
-      style={{ background: "linear-gradient(135deg, #050505 0%, #080510 100%)" }}
+      className="w-full h-full overflow-y-auto custom-scrollbar"
+      style={{ background: "#241F21" }}
     >
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 70% 20%, rgba(245,158,11,0.04) 0%, transparent 50%)",
+          background:
+            "radial-gradient(ellipse at 70% 20%, rgba(229,154,60,0.05) 0%, transparent 50%)",
         }}
       />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-8 py-8 md:py-10">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
-          <div style={{ fontSize: "10px", letterSpacing: "0.4em", color: "#F59E0B", textTransform: "uppercase", fontFamily: "'Space Grotesk', system-ui, sans-serif", marginBottom: 6 }}>
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-10"
+        >
+          <div
+            style={{
+              fontSize: "10px",
+              letterSpacing: "0.4em",
+              color: "#E59A3C",
+              textTransform: "uppercase",
+              fontFamily: "'Space Grotesk', system-ui, sans-serif",
+              marginBottom: 6,
+            }}
+          >
             // INVENTORY
           </div>
-          <h2 style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontSize: "28px", fontWeight: 700, color: "#ffffff", letterSpacing: "-0.01em", lineHeight: 1 }}>
+          <h2
+            style={{
+              fontFamily: "'Space Grotesk', system-ui, sans-serif",
+              fontSize: "28px",
+              fontWeight: 700,
+              color: "#EAE5DC",
+              letterSpacing: "-0.01em",
+              lineHeight: 1,
+            }}
+          >
             Tech Arsenal
           </h2>
-          <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.4)", marginTop: 6 }}>
+          <p
+            style={{
+              fontSize: "13px",
+              color: "rgba(234,229,220,0.45)",
+              marginTop: 6,
+            }}
+          >
             {ITEMS.length} items collected · Hover to inspect
           </p>
         </motion.div>
 
         {/* Legendary section */}
         <div className="mb-8">
-          <div
-            className="flex items-center gap-3 mb-4"
-          >
-            <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#F59E0B", boxShadow: "0 0 10px rgba(245,158,11,0.7)" }} />
-            <span style={{ fontSize: "10px", letterSpacing: "0.3em", color: "#F59E0B", textTransform: "uppercase", fontFamily: "'Space Grotesk', system-ui, sans-serif" }}>
+          <div className="flex items-center gap-3 mb-4">
+            <div
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                background: "#E59A3C",
+              }}
+            />
+            <span
+              style={{
+                fontSize: "10px",
+                letterSpacing: "0.3em",
+                color: "#E59A3C",
+                textTransform: "uppercase",
+                fontFamily: "'Space Grotesk', system-ui, sans-serif",
+              }}
+            >
               Legendary
             </span>
-            <div style={{ flex: 1, height: "1px", background: "rgba(245,158,11,0.15)" }} />
+            <div
+              style={{
+                flex: 1,
+                height: "1px",
+                background: "rgba(229,154,60,0.18)",
+              }}
+            />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {legendary.map((item, idx) => (
@@ -248,15 +322,40 @@ export function Inventory() {
         {/* Epic section */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#8B5CF6", boxShadow: "0 0 10px rgba(139,92,246,0.7)" }} />
-            <span style={{ fontSize: "10px", letterSpacing: "0.3em", color: "#8B5CF6", textTransform: "uppercase", fontFamily: "'Space Grotesk', system-ui, sans-serif" }}>
+            <div
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                background: "#D4B483",
+              }}
+            />
+            <span
+              style={{
+                fontSize: "10px",
+                letterSpacing: "0.3em",
+                color: "#D4B483",
+                textTransform: "uppercase",
+                fontFamily: "'Space Grotesk', system-ui, sans-serif",
+              }}
+            >
               Epic
             </span>
-            <div style={{ flex: 1, height: "1px", background: "rgba(139,92,246,0.15)" }} />
+            <div
+              style={{
+                flex: 1,
+                height: "1px",
+                background: "rgba(212,180,131,0.18)",
+              }}
+            />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {epic.map((item, idx) => (
-              <InventorySlot key={item.id} item={item} delay={0.24 + idx * 0.06} />
+              <InventorySlot
+                key={item.id}
+                item={item}
+                delay={0.24 + idx * 0.06}
+              />
             ))}
           </div>
         </div>
@@ -264,15 +363,40 @@ export function Inventory() {
         {/* Rare section */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#00D4FF", boxShadow: "0 0 10px rgba(0,212,255,0.7)" }} />
-            <span style={{ fontSize: "10px", letterSpacing: "0.3em", color: "#00D4FF", textTransform: "uppercase", fontFamily: "'Space Grotesk', system-ui, sans-serif" }}>
+            <div
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                background: "#EAE5DC",
+              }}
+            />
+            <span
+              style={{
+                fontSize: "10px",
+                letterSpacing: "0.3em",
+                color: "#EAE5DC",
+                textTransform: "uppercase",
+                fontFamily: "'Space Grotesk', system-ui, sans-serif",
+              }}
+            >
               Rare
             </span>
-            <div style={{ flex: 1, height: "1px", background: "rgba(0,212,255,0.15)" }} />
+            <div
+              style={{
+                flex: 1,
+                height: "1px",
+                background: "rgba(234,229,220,0.15)",
+              }}
+            />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {rare.map((item, idx) => (
-              <InventorySlot key={item.id} item={item} delay={0.48 + idx * 0.06} />
+              <InventorySlot
+                key={item.id}
+                item={item}
+                delay={0.48 + idx * 0.06}
+              />
             ))}
           </div>
         </div>

@@ -53,7 +53,7 @@ export default function App() {
   return (
     <div
       className="size-full overflow-hidden"
-      style={{ background: "#050505", fontFamily: "'Inter', system-ui, sans-serif" }}
+      style={{ background: "#241F21", fontFamily: "'Inter', system-ui, sans-serif" }}
     >
       {/* Loading screen */}
       <AnimatePresence>
@@ -69,11 +69,11 @@ export default function App() {
           className="size-full flex flex-col md:flex-row overflow-hidden"
         >
           {/* Mobile Header */}
-          <div className="md:hidden flex items-center justify-between p-4 bg-[#050505] border-b border-white/10 z-40 shrink-0">
-            <div className="text-[#00D4FF] font-bold tracking-widest text-xs uppercase" style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}>
+          <div className="md:hidden flex items-center justify-between p-4 bg-[#1A1618] border-b border-[#E59A3C]/15 z-40 shrink-0">
+            <div className="text-[#E59A3C] font-bold tracking-widest text-xs uppercase" style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}>
               Krish Mistry
             </div>
-            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-white/70 hover:text-white p-1">
+            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-[#EAE5DC]/70 hover:text-[#EAE5DC] p-1">
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
