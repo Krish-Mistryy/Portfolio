@@ -1,11 +1,11 @@
+# Krish Mistry — Portfolio
 
-  # Read Markdown File
+Single-file static site (`index.html`): HTML, CSS and vanilla JS, with GSAP, ScrollTrigger and Lenis loaded from a CDN. No build step.
 
-  This is a code bundle for Read Markdown File. The original project is available at https://www.figma.com/design/2wrCglqdlJr9ymRMW5StgR/Read-Markdown-File.
+Run locally:
 
-  ## Running the code
+```
+python -m http.server 5510
+```
 
-  Run `npm i` to install the dependencies.
-
-  Run `npm run dev` to start the development server.
-  
+Then open http://localhost:5510.
