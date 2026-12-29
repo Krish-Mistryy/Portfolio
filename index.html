@@ -79,9 +79,9 @@ canvas { display: block; }
 
 .mono {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.5;
 }
@@ -183,10 +183,10 @@ canvas { display: block; }
   --roll-color: #fff;
 }
 .header.is-hidden { transform: translateY(-110%); }
-.logo { font: 500 0.8rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.logo { font: 500 0.875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .logo sup { font-size: 0.6em; }
 .nav { display: flex; gap: clamp(1rem, 2.6vw, 2.4rem); }
-.nav a { font: 400 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 0; }
+.nav a { font: 400 0.875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 0; }
 .header__time { justify-self: end; font-variant-numeric: tabular-nums; }
 
 /* =========================================================================
@@ -216,9 +216,32 @@ canvas { display: block; }
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 0.7em;
   padding: 1.15em 1.9em; border: 1px solid var(--line); border-radius: 999px;
-  font: 500 0.78rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  font: 500 0.875rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--fg); transition: color 0.5s var(--ease), border-color 0.5s var(--ease);
   --roll-color: #0a0a0a;
+}
+/* The one main button: solid lime at rest, light fill swipes up on hover */
+.btn--main {
+  background: var(--accent); border-color: var(--accent); color: #0a0a0a;
+  font-weight: 700; font-size: 0.95rem; padding: 1.25em 2.1em; min-height: 3.25rem;
+}
+.btn--main::before { background: var(--fg); }
+.btn--main:hover, .btn--main:focus-visible { color: #0a0a0a; border-color: var(--fg); }
+.cta-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+  margin-top: clamp(3rem, 7vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--line);
+}
+.cta-row p { font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; max-width: 26ch; }
+.cta-alt { color: var(--muted); margin-top: 1rem; }
+.cta-alt a { color: var(--fg); }
+.stick-cta { display: none; }
+@media (max-width: 768px) {
+  .stick-cta {
+    display: flex; justify-content: center; position: fixed; z-index: 40;
+    left: 1rem; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom));
+    transform: translateY(160%); transition: transform 0.45s var(--ease);
+  }
+  .stick-cta.is-on { transform: none; }
 }
 .btn::before {
   content: ''; position: absolute; inset: -1px; z-index: -1;
@@ -268,9 +291,10 @@ canvas { display: block; }
   margin-top: clamp(1.5rem, 4vw, 3rem); padding-top: 1rem; border-top: 1px solid var(--line);
 }
 .hero__sub { grid-column: 1 / 5; white-space: nowrap; }
+.hero__offer { grid-column: 5 / 10; display: grid; justify-items: start; gap: 1.5rem; }
 .hero__tag {
-  grid-column: 5 / 10; max-width: 30ch;
-  font-size: clamp(1.1rem, 1.7vw, 1.6rem); line-height: 1.25; letter-spacing: -0.02em;
+  max-width: 30ch;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.25; letter-spacing: -0.02em;
 }
 .hero__meta { grid-column: 10 / 13; justify-self: end; text-align: right; display: grid; gap: 0.4rem; }
 .status { display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap; }
@@ -459,7 +483,7 @@ canvas { display: block; }
   word-break: break-all;
 }
 .contact__email::after { height: 2px; background: var(--accent); }
-.contact__btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.contact__btns { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
 
 .footer {
   display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 1.5rem; align-items: end;
@@ -492,12 +516,16 @@ canvas { display: block; }
   .header { grid-template-columns: auto 1fr; }
   .nav { justify-self: end; gap: 1rem; }
   .header__time { display: none; }
+  .logo__name { display: none; }
+  .logo, .nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__socials a, .contact__email, .cta-alt a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hero__top { white-space: nowrap; }
   .hero__top { grid-template-columns: 1fr 1fr; row-gap: 0.3rem; }
   .hero__top > :nth-child(2) { grid-column: auto; text-align: right; }
   .hero__top > :nth-child(3), .hero__top > :nth-child(4) { display: none; }
   .hero__title .line--2 { padding-left: 8vw; }
   .hero__bottom { grid-template-columns: 1fr; gap: 1.2rem; }
-  .hero__sub, .hero__tag, .hero__meta { grid-column: 1; white-space: normal; }
+  .hero__sub, .hero__offer, .hero__meta { grid-column: 1; white-space: normal; }
   .hero__meta { justify-self: start; text-align: left; grid-auto-flow: column; gap: 1.5rem; align-items: center; }
   .about__lead, .about__text { grid-column: 1 / -1; }
   .about__meta { grid-template-columns: 1fr 1fr; }
@@ -555,7 +583,7 @@ canvas { display: block; }
 
 <!-- Header -->
 <header class="header">
-  <a class="logo" href="#top" data-goto data-label="(00) Index" aria-label="Krish Mistry, back to top">KM<sup>©</sup> Krish Mistry</a>
+  <a class="logo" href="#top" data-goto data-label="(00) Index" aria-label="Krish Mistry, back to top">KM<sup>©</sup><span class="logo__name"> Krish Mistry</span></a>
   <nav class="nav" aria-label="Primary">
     <a href="#about" data-goto data-roll data-label="(01) About"><span class="roll">About</span></a>
     <a href="#work" data-goto data-roll data-label="(02) Work"><span class="roll">Work</span></a>
@@ -583,7 +611,13 @@ canvas { display: block; }
 
     <div class="hero__bottom">
       <p class="hero__sub mono" data-hero-fade>Full-stack developer / MSc Data Science &amp; AI</p>
-      <p class="hero__tag" data-hero-fade>I build data-driven web apps, scalable backends and real-time 3D graphics.</p>
+      <div class="hero__offer" data-hero-fade>
+        <p class="hero__tag">I build web apps, dashboards and 3D engines from scratch. Open to internships and developer roles.</p>
+        <a class="btn btn--main" id="hero-cta" href="mailto:krishmistry1316@gmail.com?subject=Hiring%20Krish" data-main data-magnetic data-roll>
+          <span class="btn__inner" data-magnetic-inner><span class="roll">Hire me</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
       <div class="hero__meta mono" data-hero-fade>
         <span class="status">Available for work</span>
         <span class="muted">Mumbai <span data-clock>--:--:--</span></span>
@@ -738,6 +772,13 @@ canvas { display: block; }
         <p class="xp__desc">Ran crowd control and ticket checks at large events, including IPL matches and A.R. Rahman concerts, for 10,000+ attendees.</p>
       </li>
     </ol>
+    <div class="cta-row" data-reveal>
+      <p>Looking for a developer who ships the whole thing, front to back?</p>
+      <a class="btn btn--main" href="mailto:krishmistry1316@gmail.com?subject=Hiring%20Krish" data-main data-magnetic data-roll>
+        <span class="btn__inner" data-magnetic-inner><span class="roll">Hire me</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
   </section>
 
   <!-- ===================== SKILLS ===================== -->
@@ -826,14 +867,11 @@ canvas { display: block; }
         <a class="contact__email u-link" href="mailto:krishmistry1316@gmail.com" data-magnetic="0.25">krishmistry1316@gmail.com</a>
       </div>
       <div class="contact__btns">
-        <a class="btn" href="mailto:krishmistry1316@gmail.com" data-magnetic data-roll>
-          <span class="btn__inner" data-magnetic-inner><span class="roll">Send an email</span>
+        <a class="btn btn--main" id="contact-cta" href="mailto:krishmistry1316@gmail.com?subject=Hiring%20Krish" data-main data-magnetic data-roll>
+          <span class="btn__inner" data-magnetic-inner><span class="roll">Hire me</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="btn" href="https://www.linkedin.com/in/krish-mistryy/" target="_blank" rel="noopener" data-magnetic data-roll>
-          <span class="btn__inner" data-magnetic-inner><span class="roll">LinkedIn</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-        </a>
+        <p class="cta-alt mono">Or find me on <a class="u-link" href="https://www.linkedin.com/in/krish-mistryy/" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
     </div>
   </section>
@@ -847,6 +885,10 @@ canvas { display: block; }
   </ul>
   <span class="mono muted">© 2026 Krish Mistry</span>
   <span class="mono muted footer__time">Mumbai <span data-clock>--:--:--</span></span>
+  <a class="btn btn--main stick-cta" href="mailto:krishmistry1316@gmail.com?subject=Hiring%20Krish" data-main tabindex="-1" aria-hidden="true">
+    <span class="btn__inner"><span>Hire me</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
   <button class="to-top" type="button" aria-label="Back to top" data-magnetic="0.4">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
   </button>
@@ -1743,6 +1785,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   })();
 });
+</script>
+<script>
+/* Phones: the same "Hire me" follows once the first one scrolls away, and steps aside at Contact */
+(() => {
+  const stick = document.querySelector('.stick-cta');
+  const hero = document.getElementById('hero-cta');
+  const contact = document.getElementById('contact');
+  if (!stick || !hero || !contact || !('IntersectionObserver' in window)) return;
+  let heroSeen = true, contactSeen = false;
+  const sync = () => stick.classList.toggle('is-on', !heroSeen && !contactSeen);
+  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; sync(); }).observe(hero);
+  new IntersectionObserver(([e]) => { contactSeen = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(contact);
+})();
 </script>
 </body>
 </html>
